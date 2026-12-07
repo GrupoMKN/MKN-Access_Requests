@@ -1,0 +1,79 @@
+name: Solicitar repositorio nuevo
+description: Solicita la creación de un repositorio nuevo dentro de la organización GrupoMKN.
+title: "[Repo] "
+labels:
+  - solicitud:repo-nuevo
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Completa este formulario para solicitar un repositorio nuevo en GrupoMKN.
+        Salvador Jalife (owner) revisa y aprueba las solicitudes.
+
+        Este repositorio es público: tu nombre completo y tu correo de Meccano quedarán visibles.
+
+        No incluyas contraseñas, tokens ni claves.
+  - type: input
+    id: github-username
+    attributes:
+      label: Usuario de GitHub del solicitante
+      description: Tu nombre de usuario en GitHub, sin @.
+      placeholder: CiMeccano
+    validations:
+      required: true
+  - type: input
+    id: nombre-completo
+    attributes:
+      label: Nombre completo
+      description: Tu nombre y apellidos.
+    validations:
+      required: true
+  - type: input
+    id: correo-meccano
+    attributes:
+      label: Correo de Meccano
+      description: Usa tu dirección @meccano.mx.
+      placeholder: nombre@meccano.mx
+    validations:
+      required: true
+  - type: input
+    id: nombre-propuesto
+    attributes:
+      label: Nombre propuesto
+      description: Sigue la convención `MKN-Nombre_Con_Guion_Bajo` (prefijo MKN-, palabras con mayúscula inicial y guion bajo entre ellas).
+      placeholder: MKN-Nombre_Con_Guion_Bajo
+    validations:
+      required: true
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción / propósito
+      description: Para qué servirá el repositorio y qué problema resuelve.
+    validations:
+      required: true
+  - type: dropdown
+    id: visibilidad
+    attributes:
+      label: Visibilidad
+      description: Visibilidad inicial del repositorio. El valor predeterminado es privado.
+      options:
+        - privado
+        - interno
+        - público
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: colaboradores
+    attributes:
+      label: Colaboradores y permisos
+      description: Indica quiénes deben tener acceso y con qué nivel (lectura o escritura). Si aún no lo sabes, puedes dejarlo en blanco.
+    validations:
+      required: false
+  - type: checkboxes
+    id: no-secrets
+    attributes:
+      label: Confirmación
+      options:
+        - label: Confirmo que esta solicitud no incluye contraseñas, tokens ni claves.
+          required: true

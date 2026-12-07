@@ -1,0 +1,76 @@
+name: Solicitar acceso a la organización
+description: Solicita unirte a la organización GrupoMKN o ampliar tu acceso a repositorios existentes.
+title: "[Acceso] "
+labels:
+  - solicitud:acceso-org
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Completa este formulario para solicitar acceso a la organización GrupoMKN.
+        Salvador Jalife (owner) revisa y aprueba las solicitudes.
+
+        Este repositorio es público: tu nombre completo y tu correo de Meccano quedarán visibles.
+
+        No incluyas contraseñas, tokens ni claves.
+  - type: input
+    id: github-username
+    attributes:
+      label: Usuario de GitHub
+      description: Tu nombre de usuario en GitHub, sin @.
+      placeholder: CiMeccano
+    validations:
+      required: true
+  - type: input
+    id: nombre-completo
+    attributes:
+      label: Nombre completo
+      description: Tu nombre y apellidos.
+    validations:
+      required: true
+  - type: input
+    id: correo-meccano
+    attributes:
+      label: Correo de Meccano
+      description: Usa tu dirección @meccano.mx.
+      placeholder: nombre@meccano.mx
+    validations:
+      required: true
+  - type: input
+    id: area-empresa
+    attributes:
+      label: Área / empresa
+      description: Área o empresa a la que perteneces (por ejemplo, Meccano de México o Sistemas Integrales Meccano).
+    validations:
+      required: true
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Motivo
+      description: Explica por qué necesitas el acceso.
+    validations:
+      required: true
+  - type: textarea
+    id: repos-equipo
+    attributes:
+      label: Repositorios o equipo a los que necesitas acceso
+      description: Lista los repositorios o el equipo, si ya los conoces. Este campo es opcional.
+    validations:
+      required: false
+  - type: dropdown
+    id: nivel
+    attributes:
+      label: Nivel solicitado
+      description: Nivel de permiso que solicitas.
+      options:
+        - lectura
+        - escritura
+    validations:
+      required: true
+  - type: checkboxes
+    id: no-secrets
+    attributes:
+      label: Confirmación
+      options:
+        - label: Confirmo que esta solicitud no incluye contraseñas, tokens ni claves.
+          required: true
